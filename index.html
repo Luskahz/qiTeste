@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bateria Cognitiva Simples — Registro de Métricas</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="card" id="start-screen">
+      <p class="eyebrow">Bateria cognitiva simples</p>
+      <h1>Registro de respostas e métricas por pergunta</h1>
+
+      <div class="warning">
+        <strong>Aviso técnico:</strong>
+        este site não mede QI clínico nem substitui avaliação psicológica.
+        Ele coleta respostas, tempos e acertos em itens simples de raciocínio para posterior análise profissional.
+      </div>
+
+      <form id="participant-form" class="form">
+        <label>
+          Nome do respondente <span class="required">*</span>
+          <input id="participant-name" name="name" autocomplete="name" required maxlength="120" />
+        </label>
+
+        <div class="grid-2">
+          <label>
+            Idade
+            <input id="participant-age" name="age" type="number" min="1" max="120" />
+          </label>
+
+          <label>
+            Escolaridade
+            <select id="participant-education" name="education">
+              <option value="">Não informado</option>
+              <option>Ensino fundamental incompleto</option>
+              <option>Ensino fundamental completo</option>
+              <option>Ensino médio incompleto</option>
+              <option>Ensino médio completo</option>
+              <option>Ensino superior incompleto</option>
+              <option>Ensino superior completo</option>
+              <option>Pós-graduação</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Observações iniciais
+          <textarea id="participant-notes" name="notes" rows="3" placeholder="Ex.: cansaço, interrupções, uso de óculos, ambiente com ruído..."></textarea>
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="primary">Iniciar perguntas</button>
+          <button type="button" id="resume-button" class="secondary hidden">Retomar sessão salva</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card hidden" id="quiz-screen">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow" id="question-domain">Domínio</p>
+          <h2 id="question-title">Pergunta</h2>
+        </div>
+        <div class="progress-box">
+          <span id="progress-label">1/20</span>
+          <progress id="progress-bar" value="1" max="20"></progress>
+        </div>
+      </div>
+
+      <div class="question-meta">
+        <span id="question-difficulty"></span>
+        <span id="question-id"></span>
+        <span id="question-timer">0s</span>
+      </div>
+
+      <p id="question-prompt" class="prompt"></p>
+      <div id="options" class="options"></div>
+
+      <label class="confidence">
+        Confiança na resposta
+        <input id="confidence" type="range" min="0" max="100" value="50" />
+        <span id="confidence-label">50%</span>
+      </label>
+
+      <div class="actions split">
+        <button type="button" id="skip-button" class="secondary">Pular / deixar em branco</button>
+        <button type="button" id="next-button" class="primary">Confirmar e avançar</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="result-screen">
+      <p class="eyebrow">Resultado final</p>
+      <h1>Resumo da aplicação</h1>
+
+      <div class="result-grid">
+        <div class="metric">
+          <span>Acertos</span>
+          <strong id="score-label">0/0</strong>
+        </div>
+        <div class="metric">
+          <span>Acurácia</span>
+          <strong id="accuracy-label">0%</strong>
+        </div>
+        <div class="metric">
+          <span>Tempo total</span>
+          <strong id="duration-label">0s</strong>
+        </div>
+        <div class="metric">
+          <span>Omissões</span>
+          <strong id="omissions-label">0</strong>
+        </div>
+      </div>
+
+      <h2>Desempenho por domínio</h2>
+      <div id="domain-summary" class="domain-summary"></div>
+
+      <label>
+        Observações finais
+        <textarea id="final-notes" rows="3" placeholder="Ex.: interrupções durante a aplicação, ansiedade, dúvida em alguma pergunta..."></textarea>
+      </label>
+
+      <div class="actions wrap">
+        <button type="button" id="export-json" class="primary">Exportar JSON completo</button>
+        <button type="button" id="export-csv" class="secondary">Exportar CSV por pergunta</button>
+        <button type="button" id="restart-button" class="danger">Nova aplicação</button>
+      </div>
+
+      <details>
+        <summary>Ver respostas coletadas</summary>
+        <div id="answers-table"></div>
+      </details>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
